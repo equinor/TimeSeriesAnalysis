@@ -573,11 +573,11 @@ namespace TimeSeriesAnalysis.Dynamic
         /// <param name="inputData"></param>
         /// <param name="simData"></param>
         /// <param name="doEstimateDisturbances"></param>
-        /// <returns>true if able to simulate, otherwise false</returns>
-public bool Simulate(TimeSeriesDataSet inputData, out TimeSeriesDataSet simData, bool doEstimateDisturbances=true)
-{
-    return Simulate(inputData, false, out simData, doEstimateDisturbances: doEstimateDisturbances);
-}
+        /// <returns>true if able to simulate, otherwise false (hint: if false, use Shared.GetParserObj().GetStringOfAllLogLines() and other log line methods to parse or print error messages)</returns>
+        public bool Simulate(TimeSeriesDataSet inputData, out TimeSeriesDataSet simData, bool doEstimateDisturbances=true)
+        {
+            return Simulate(inputData, false, out simData, doEstimateDisturbances: doEstimateDisturbances);
+        }
 
         /// <summary>
         /// Perform a "plant-wide" full dynamic simulation of the entire plant,i.e. all models in the plant, given the specified connections and external signals. 
@@ -603,6 +603,7 @@ public bool Simulate(TimeSeriesDataSet inputData, out TimeSeriesDataSet simData,
         /// <param name="simData">the simulated data set to be outputted(excluding the external signals)</param>
         /// <param name="enableSimulatorRestarting">if set to true, the simulator will try to restart after long periods of flat data</param>
         /// <param name="doVariableTimeBase">if set to true, the simulator will vary the time base based on indicesToIgnore(jumping from one good value to the next)</param>
+        /// <param name="doEstimateDisturbances">if set to true the simulator will estimate disturbances if these are not provided as external signals</param>
         /// <returns></returns>
         public bool Simulate (TimeSeriesDataSet inputData, bool doDetermineIndicesToIgnore, out TimeSeriesDataSet simData, 
             bool enableSimulatorRestarting=true, bool doVariableTimeBase = false, bool doEstimateDisturbances= true)

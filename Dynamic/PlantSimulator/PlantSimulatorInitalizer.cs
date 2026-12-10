@@ -78,8 +78,9 @@ namespace TimeSeriesAnalysis.Dynamic
             // forward-calculate the output for those systems where the inputs are given. 
             isOk = ForwardCalcNonPID(ref signalValuesAtT0);
             if (!isOk)
+            {
                 return false;
-        
+            }
             // find all PID-controllers, and setting the "y" equal to "yset"
              var uninitalizedPID_IDs = SetPidControlledVariablesToSetpoints(ref signalValuesAtT0);
             if (uninitalizedPID_IDs == null)

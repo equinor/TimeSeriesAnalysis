@@ -464,15 +464,32 @@ namespace TimeSeriesAnalysis.Utility
         }
 
         ///<summary>
-        ///     Returns all log lines at or belowe a specified level
+        ///     Returns all log lines at or below a specified level
         ///</summary>
-        public List<string> GetListOfAllLogLinesAtOrBelowLevel(ParserfeedbackMessageLevel desiredLevel = ParserfeedbackMessageLevel.warn)
+        public List<string> GetListOfAllLogLinesAtOrBelowLevel(ParserfeedbackMessageLevel desiredLevel = ParserfeedbackMessageLevel.fatal)
         {
             IEnumerable<string> ret = from a in logList
                                     where a.messageLevel <= desiredLevel
                                     select a.message;
             return ret.ToList();
         }
+        ///<summary>
+        ///     Returns all log lines 
+        ///</summary>
+        public List<string> GetListOfAllLogLines()
+        {
+            IEnumerable<string> ret = from a in logList
+                                      select a.message;
+            return ret.ToList();
+        }
+        public string GetStringOfAllLogLines()
+        { 
+            var errors = string.Join(Environment.NewLine,
+                GetListOfAllLogLines());
+            return errors;
+        }
+
+
 
     }
 }
