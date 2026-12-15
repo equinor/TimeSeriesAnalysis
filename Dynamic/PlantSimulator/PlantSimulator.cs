@@ -366,6 +366,37 @@ namespace TimeSeriesAnalysis.Dynamic
 
 
         /// <summary>
+        /// Returns a "unitDataSet" for the given unitModel in the plant, where <c>U</c> holds the signals connected to each of the 
+        /// model inputs and <c>Y_meas</c> holds the output of the model.
+        /// </summary>
+        /// <param name="inputData">dataset containing all the input and output signals of the model, for instance simulated data combined with input data</param>
+        /// <param name="unitModel">the unit model in the plant to create the dataset for</param>
+        /// <returns>the dataset, or null if any of the signals of the model are not found in <c>inputData</c></returns>
+        public UnitDataSet GetUnitDataSetForUnitModel(TimeSeriesDataSet inputData, UnitModel unitModel)
+        {
+            var modelInputIDs = unitModel.GetModelInputIDs();
+            if (modelInputIDs == null || modelInputIDs.Length == 0 || !inputData.GetLength().HasValue)
+                return null;
+
+            var dataset = new UnitDataSet(unitModel.GetID());
+            dataset.U = new double[inputData.GetLength().Value, modelInputIDs.Length];
+            for (int modelInputIdx = 0; modelInputIdx < modelInputIDs.Length; modelInputIdx++)
+            {
+                var values = inputData.GetValues(modelInputIDs[modelInputIdx]);
+                if (values == null)
+                    return null;
+                dataset.U.WriteColumn(modelInputIdx, values);
+            }
+            dataset.Y_meas = inputData.GetValues(unitModel.GetOutputID());
+            if (dataset.Y_meas == null)
+                return null;
+            dataset.Times = inputData.GetTimeStamps();
+            dataset.BadDataID = inputData.BadDataID;
+            dataset.IndicesToIgnore = inputData.GetIndicesToIgnore();
+            return dataset;
+        }
+
+        /// <summary>
         /// Returns a "unitDataSet" for the given pidModel in the plant.
         /// This function only works when the unit model connected to the pidModel only has a single input. 
         /// </summary>

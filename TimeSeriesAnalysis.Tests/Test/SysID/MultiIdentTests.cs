@@ -22,7 +22,7 @@ namespace TimeSeriesAnalysis.Test.SysID
             var timeConstant_s = 10;
             var timeDelay_s = 0;
             var bias = 0;
-            var N = 100;
+            var N = (nInputs+1)*(timeConstant_s+ timeDelay_s+1)*6;
 
             var modelList = new List<ISimulatableModel>();
             var inputData = new TimeSeriesDataSet();
@@ -34,7 +34,7 @@ namespace TimeSeriesAnalysis.Test.SysID
                     TimeConstant_s = timeConstant_s,
                     TimeDelay_s = timeDelay_s,
                     LinearGains = new double[] { 1 },
-                    U0 = Vec<double>.Fill(1, 1),
+                    U0 = Vec<double>.Fill(0, 1),
                     Bias = bias
                 };
                 var processModel = new UnitModel(unitParams,"well"+i);
@@ -59,7 +59,8 @@ namespace TimeSeriesAnalysis.Test.SysID
             {
                 var inputSignalName = plantSim.AddExternalSignal(modelList.ElementAt(idx), SignalType.External_U);
                 signalsToPlot.Add(inputSignalName);
-                inputData.Add(inputSignalName, TimeSeriesCreator.Step((int)Math.Round(N* (double)(idx+1)/(nInputs + 1)), N, 0, 1));
+                inputData.Add(inputSignalName, TimeSeriesCreator.TwoSteps((int)Math.Round(N * (double)(idx +0.5 ) / (nInputs + 1)),
+                    (int)Math.Round(N* (double)(idx+1)/(nInputs + 1)), N, 1,0, 1));
                 // 
                 var ret = plantSim.ConnectModels(modelList.ElementAt(idx), modelList.Last(), idx );
                 Assert.IsNotNull(ret);
@@ -69,10 +70,20 @@ namespace TimeSeriesAnalysis.Test.SysID
             inputData.CreateTimestamps(timeBase_s);
             var isOk = plantSim.Simulate(inputData, out TimeSeriesDataSet simData);
             Assert.IsTrue(isOk, Shared.GetParserObj().GetStringOfAllLogLines());
-          //  PsTest.CommonAsserts(inputData, simData, plantSim);
+            //  PsTest.CommonAsserts(inputData, simData, plantSim);
 
+            var jointData = inputData.Combine(simData);
+
+            var unitDataSet = plantSim.GetUnitDataSetForUnitModel(jointData, (UnitModel)modelList.Last());
+            Assert.IsNotNull(unitDataSet);
+
+            //  var identModel = UnitIdentifier.IdentifyLinearAndStatic(ref unitDataSet, new FittingSpecs());
+            var identModel = UnitIdentifier.Identify(ref unitDataSet, new FittingSpecs());
+
+            Console.WriteLine(identModel.ToString());
+            
             // plotting
-            bool doPlot = true;
+            bool doPlot = false;
             if (doPlot)
             {
                 Shared.EnablePlots();
