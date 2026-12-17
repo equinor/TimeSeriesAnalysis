@@ -30,6 +30,10 @@ of the free variables* should be included.
 > vary freely, one would need to model how $\Delta p$ changes with $z$ as well ($\Delta p = g(z)$), in effect turning $\dot{m} = f(z,\Delta p) =  f(z,g(z)) = h(z)$. 
 
 
+### References
 
+For an example of condition monitoring using this library, refer to the master thesis:
+
+*Kalheim, Endre Hellene* (2026). **[Advanced analytics for industrial processes and automation systems (master thesis)](https://nva.sikt.no/registration/01a10fc58276-2610a329-45b4-4987-b470-af34d8fb1508)**
 
 

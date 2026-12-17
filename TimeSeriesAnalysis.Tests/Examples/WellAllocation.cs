@@ -9,13 +9,16 @@ using TimeSeriesAnalysis.Dynamic;
 using TimeSeriesAnalysis.Test.PlantSimulations;
 using TimeSeriesAnalysis.Utility;
 
-namespace TimeSeriesAnalysis.Test.SysID
+namespace TimeSeriesAnalysis._Examples
 {
     [TestFixture]
-    internal class MultiIdentTests
+    internal class WellAllocateExamples
     {
-        [TestCase(3)]
-        public void SimpleTest(int nInputs)
+        [TestCase(3),Explicit]
+
+        #region ex_WELL_ALLOCATION
+
+        public void WellAllocate_Ex(int nInputs)
         {
             ////////////////////// create dataset ///////////////////
             var timeBase_s = 1;
@@ -77,13 +80,12 @@ namespace TimeSeriesAnalysis.Test.SysID
             var unitDataSet = plantSim.GetUnitDataSetForUnitModel(jointData, (UnitModel)modelList.Last());
             Assert.IsNotNull(unitDataSet);
 
-            //  var identModel = UnitIdentifier.IdentifyLinearAndStatic(ref unitDataSet, new FittingSpecs());
             var identModel = UnitIdentifier.Identify(ref unitDataSet, new FittingSpecs());
 
             Console.WriteLine(identModel.ToString());
             
             // plotting
-            bool doPlot = false;
+            bool doPlot = true;
             if (doPlot)
             {
                 Shared.EnablePlots();
@@ -100,12 +102,13 @@ namespace TimeSeriesAnalysis.Test.SysID
                     dataToPlot.Add(inputData.GetValues(curSignalName));
                 }
                 Plot.FromList(dataToPlot,plotStrings,
-                    timeBase_s, "MultiIdentTest");
+                    timeBase_s, "Well allocation example");
                 Shared.DisablePlots();
             }
 
         }
 
+        #endregion
 
     }
 }

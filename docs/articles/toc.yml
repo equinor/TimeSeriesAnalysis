@@ -53,8 +53,30 @@
                   href: files_plants.md
           
 - name: Development approach
-  href: development_approach.md
+  items:
+        - name: Unit testing as documentation
+          href: unit_testing.md
 
+        - name: Data pre-processing
+          href: data_preproc.md
+
+        - name: List of known limitations 
+          href: limitations.md
+               
+        - name: Dependencies
+          href: dependencies.md
+          items:
+              - name: Accord.NET 
+                href: accord.md
+
+              - name: Plot.ly 
+                href: plotly.md
+
+        - name: Contributing 
+          href: contributing.md
+
+        - name: License 
+          href: license.md
 - name: System identification
   href: sysid.md
   items:
@@ -114,37 +136,27 @@
               href: pid_select.md
 
 
-- name: Data preprocessing
-  href: data_preproc.md
+
 
 - name: Use-cases 
   href: use_cases.md
   items:
     - name: Disturbance-driven modeling
-      href: disturbance_driven_modeling.md
+      href: usecase_disturbance_driven_modeling.md
     - name: Condition monitoring
-      href: condition_monitoring.md
+      href: usecase_condition_monitoring.md
     - name: Integration with physics-based simulators
-      href: first_order_simulators.md
+      href: usecase_first_order_simulators.md
+    - name: Well allocation
+      href: usecase_well_allocation.md
 
 
-- name: List of known limitations 
-  href: limitations.md
+
+
 
 - name: Glossary 
   href: glossary.md
 
-- name: Dependencies
-  href: dependencies.md
-  items:
-        - name: Accord.NET 
-          href: accord.md
 
-        - name: Plot.ly 
-          href: plotly.md
 
-- name: Contributing 
-  href: contributing.md
 
-- name: License 
-  href: license.md
